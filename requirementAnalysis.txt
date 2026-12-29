@@ -1,0 +1,102 @@
+Goal: Lock down scope, data structures, and team workflow before writing code.
+
+[docs] Finalize Entity Relationship Diagram (ERD)
+Labels: phase-1, docs, db
+Scope: Diagram User, Todo, and Subtask entities, primary/foreign keys, cardinality (1:N), and cascade delete rules.
+[docs] Define REST API Specification & Error Format
+Labels: phase-1, docs, backend, frontend
+Scope: Document endpoints (auth, todos, subtasks), HTTP methods, status codes (200, 201, 400, 401, 403, 404, 409), and sample JSON request/response payloads.
+[docs] Establish Definition of Done (DoD) & Git Workflow
+Labels: phase-1, docs, chore
+Scope: Agree on branching (feature/issue-name), atomic commits, PR review rules (at least 1 peer approval), and testing expectations.
+[chore] Configure GitHub Project Board, Labels & Templates
+Labels: phase-1, chore
+Scope: Create the Project board (Backlog, Ready, In Progress, In Review, Done), add custom fields (Phase, Layer, Priority), and add an issue/PR template.
+Phase 2: Design & Setup
+
+Goal: Plan UI/architecture and scaffold the repository so everyone can code in parallel.
+
+[design] Create UI Wireframes for Auth, Todo & Subtask Views
+Labels: phase-2, design, frontend
+Scope: Low-fidelity layouts for Login, Register, Main Todo dashboard, create/edit modals or inline forms, and expanded Subtask views.
+[design] Decide Security & Auth Flow (JWT vs. Session Cookies)
+Labels: phase-2, design, backend, frontend
+Scope: Document how tokens/sessions are issued, stored on the client, sent in requests, and invalidated on logout.
+[chore] Scaffold Spring Boot (Gradle) Backend & PostgreSQL Config
+Labels: phase-2, backend, chore
+Scope: Initialize Gradle project with Spring Web, Spring Data JPA, Spring Security, Validation, and PostgreSQL driver; configure application.yml / .env.example.
+[chore] Scaffold Angular Frontend Workspace
+Labels: phase-2, frontend, chore
+Scope: Initialize Angular project with routing, HTTP client setup, environment API base URL, and basic folder structure (core/, features/, shared/).
+[chore] Add Local PostgreSQL Setup (Docker Compose or Local Script)
+Labels: phase-2, db, chore
+Scope: Ensure all 3 teammates can spin up the exact same PostgreSQL database version and schema locally.
+Phase 3: Backend Development
+
+Goal: Build the REST API, Security layer, Data Persistence, and tests.
+
+[be] Implement User, Todo & Subtask JPA Entities & Repositories
+Labels: phase-3, backend, db
+Scope: Create entity classes, validation constraints, timestamps, and Spring Data JPA repositories with user-scoped queries.
+[be] Configure Spring Security, Password Hashing & CORS
+Labels: phase-3, backend, security
+Scope: Configure BCryptPasswordEncoder, security filter chain (public /api/auth/**, protected /api/todos/**), and CORS rules for Angular dev server.
+[be] Implement User Registration Endpoint (POST /api/auth/register)
+Labels: phase-3, backend, auth
+Scope: Validate DTOs, reject duplicate emails/usernames (409 Conflict), hash passwords, and return safe user response DTOs (no password hash).
+[be] Implement Login & Logout Endpoints
+Labels: phase-3, backend, auth
+Scope: Authenticate credentials, issue token/session on login, handle invalid credentials (401), and invalidate/clear credentials on logout.
+[be] Implement Todo CRUD & Completion Endpoints
+Labels: phase-3, backend, todos
+Scope: Build GET /api/todos, POST /api/todos, PUT/PATCH /api/todos/{id}, DELETE /api/todos/{id} with ownership checks (403/404 if accessing another user's todo).
+[be] Implement Subtask CRUD & Completion Endpoints
+Labels: phase-3, backend, subtasks
+Scope: Build nested endpoints under /api/todos/{todoId}/subtasks (create, edit, toggle complete, delete), enforcing ownership via the parent Todo.
+[be] Add Global Exception Handler (@RestControllerAdvice)
+Labels: phase-3, backend
+Scope: Standardize JSON error responses for validation errors, missing resources, duplicate accounts, and unauthorized requests.
+[test] Write Backend Unit & Integration Tests
+Labels: phase-3, backend, testing
+Scope: Test auth flows, Todo/Subtask CRUD, and cross-user authorization isolation (User A cannot modify User B's data).
+Phase 4: Frontend Development
+
+Goal: Build the responsive Angular UI and integrate with the backend API.
+
+[fe] Create AuthService, HTTP Interceptor & Route Guards
+Labels: phase-4, frontend, auth
+Scope: Attach auth credentials to outgoing API requests, handle 401 redirects to login, and protect the main Todo dashboard route.
+[fe] Build Registration Page & Reactive Form
+Labels: phase-4, frontend, auth
+Scope: Form validation (email format, password rules, confirm password), API error display, and redirect to login/dashboard on success.
+[fe] Build Login Page & Logout Action
+Labels: phase-4, frontend, auth
+Scope: Reactive login form, inline invalid-credentials feedback, and navigation bar logout button that clears client auth state.
+[fe] Build TodoService & Dashboard List View
+Labels: phase-4, frontend, todos
+Scope: Fetch and display the authenticated user's todos, with loading indicators, empty states, and basic filter (All / Active / Completed).
+[fe] Implement Todo Create, Edit, Delete & Complete Controls
+Labels: phase-4, frontend, todos
+Scope: Connect UI forms/buttons/checkboxes to backend endpoints, with delete confirmation and error toast/alert handling.
+[fe] Build Subtask Nested UI & CRUD Controls
+Labels: phase-4, frontend, subtasks
+Scope: Expandable subtask list inside each Todo card supporting add, inline edit, delete, and completion toggle, plus a visual completion count (e.g., 2/4 done).
+[fe] Responsive Styling & End-to-End Error/Edge-Case Polish
+Labels: phase-4, frontend, ui
+Scope: Ensure clean mobile/desktop layout, consistent button/form states, and graceful handling of network or server errors.
+Phase 5: Integration, QA & Presentation
+
+Goal: Verify the full stack works end-to-end and prepare a reliable demo.
+
+[qa] End-to-End Manual Testing Pass
+Labels: phase-5, testing
+Scope: Walk through all 4 user stories on a clean database (register, login, create/edit/complete/delete todos & subtasks, logout, verify user isolation).
+[docs] Finalize README Runbook & Architecture Summary
+Labels: phase-5, docs
+Scope: Include prerequisites, exact startup commands for PostgreSQL, Gradle backend, and Angular frontend, plus a link to the ERD and API spec.
+[chore] Prepare Demo Seed Data / Test Account Script
+Labels: phase-5, chore, presentation
+Scope: Optional sample todos/subtasks so the live demo starts cleanly without typing everything from scratch.
+[presentation] Build Demo Slides & Rehearse Team Walkthrough
+Labels: phase-5, presentation
+Scope: Assign speaking parts (architecture/ERD, live app demo, Git/Agile workflow reflection) and run one full rehearsal before presenting.
